@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VELMORA | Digital Identity for Football Teams</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+          --brand-dark: #2d0a14;
+          --brand-bg: #1a050c;
+          --brand-gold: #c5a367;
+          --brand-gold-glow: rgba(197, 163, 103, 0.4);
+          --glass-bg: rgba(255, 255, 255, 0.03);
+          --glass-border: rgba(255, 255, 255, 0.08);
+          --text-main: #f0f0f0;
+          --text-muted: #a0a0a0;
+          --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+          /* Social Brand Colors */
+          --fb-color: #1877F2;
+          --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+          --wa-color: #25D366;
+      }
+
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          outline: none;
+      }
+
+      body {
+          font-family: 'Inter', sans-serif;
+          background-color: var(--brand-bg);
+          color: var(--text-main);
+          overflow-x: hidden;
+          line-height: 1.6;
+      }
+
+      h1, h2, h3, .brand-font {
+          font-family: 'Sora', sans-serif;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+      }
+
+      .bg-glow {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: -1;
+          background:
+              radial-gradient(circle at 10% 20%, rgba(45, 10, 20, 0.8) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, rgba(197, 163, 103, 0.05) 0%, transparent 40%);
+      }
+
+      /* --- NAVIGATION --- */
+      nav {
+          position: fixed;
+          top: 0;
+          width: 100%;
+          padding: 25px 8%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          z-index: 1000;
+          background: linear-gradient(to bottom, var(--brand-bg) 0%, transparent 100%);
+          backdrop-filter: blur(10px);
+      }
+
+      .logo {
+          font-size: 24px;
+          color: var(--brand-gold);
+          text-decoration: none;
+          text-transform: uppercase;
+          letter-spacing: 4px;
+          font-weight: 700;
+          z-index: 1002;
+      }
+
+      .menu-btn {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          cursor: pointer;
+          z-index: 1002;
+          padding: 10px;
+      }
+
+      .menu-btn span {
+          display: block;
+          width: 28px;
+          height: 2px;
+          background: var(--brand-gold);
+          transition: var(--transition);
+      }
+
+      .menu-btn.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+      .menu-btn.active span:nth-child(2) { opacity: 0; }
+      .menu-btn.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+      .nav-overlay {
+          position: fixed;
+          top: 0;
+          right: 0;
+          width: 100%;
+          height: 100vh;
+          background: rgba(26, 5, 12, 0.98);
+          backdrop-filter: blur(20px);
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 30px;
+          transform: translateX(100%);
+          transition: var(--transition);
+          z-index: 1001;
+      }
+
+      .nav-overlay.active { transform: translateX(0); }
+
+      .nav-overlay a {
+          font-family: 'Sora', sans-serif;
+          font-size: clamp(24px, 5vw, 42px);
+          color: var(--text-main);
+          text-decoration: none;
+          font-weight: 700;
+          transition: var(--transition);
+          opacity: 0.5;
+      }
+
+      .nav-overlay a:hover {
+          opacity: 1;
+          color: var(--brand-gold);
+          transform: translateX(10px);
+      }
+
+      /* --- HERO --- */
+      #hero {
+          height: 100vh;
+          display: flex;
+          align-items: center;
+          padding: 0 8%;
+          position: relative;
+          overflow: hidden;
+      }
+
+      .hero-content {
+          width: 100%;
+          max-width: 800px;
+          z-index: 10;
+      }
+
+      .hero-tagline {
+          color: var(--brand-gold);
+          text-transform: uppercase;
+          letter-spacing: 3px;
+          font-size: 14px;
+          margin-bottom: 15px;
+          display: block;
+      }
+
+      .hero-title {
+          font-size: clamp(48px, 6vw, 85px);
+          line-height: 1.1;
+          margin-bottom: 25px;
+      }
+
+      .hero-title span {
+          display: block;
+          background: linear-gradient(to right, #fff, var(--brand-gold));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+      }
+
+      .hero-subtitle {
+          font-size: 18px;
+          color: var(--text-muted);
+          max-width: 500px;
+          margin-bottom: 40px;
+      }
+
+      .cta-btn {
+          padding: 18px 45px;
+          background: var(--brand-gold);
+          color: #000;
+          border: none;
+          border-radius: 50px;
+          font-weight: 700;
+          font-size: 16px;
+          cursor: pointer;
+          transition: var(--transition);
+          text-decoration: none;
+          display: inline-block;
+          box-shadow: 0 10px 30px var(--brand-gold-glow);
+      }
+
+      .cta-btn:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 15px 40px var(--brand-gold-glow);
+      }
+
+      /* --- ABOUT --- */
+      section { padding: 100px 8%; }
+
+      .section-header { text-align: center; margin-bottom: 80px; }
+      .section-header h2 { font-size: 42px; margin-bottom: 15px; }
+      .section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+      .feature-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 30px;
+      }
+
+      .feature-card {
+          background: var(--glass-bg);
+          border: 1px solid var(--glass-border);
+          padding: 40px;
+          border-radius: 24px;
+          transition: var(--transition);
+          backdrop-filter: blur(5px);
+      }
+
+      .feature-card:hover {
+          transform: translateY(-10px);
+          border-color: var(--brand-gold);
+      }
+
+      .feature-card i {
+          width: 50px;
+          height: 50px;
+          background: var(--brand-gold);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 12px;
+          margin-bottom: 25px;
+          color: #000;
+          font-size: 24px;
+      }
+
+      /* --- FOUNDER SECTION --- */
+      .founder-container {
+          display: grid;
+          grid-template-columns: 1fr 1.2fr;
+          gap: 80px;
+          align-items: center;
+          max-width: 1200px;
+          margin: 0 auto;
+      }
+
+      .aesthetic-title {
+          font-size: clamp(36px, 5vw, 52px) !important;
+          text-transform: uppercase;
+          letter-spacing: 0.15em;
+          background: linear-gradient(135deg, #fff 0%, var(--brand-gold) 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          margin-bottom: 20px;
+          text-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      }
+
+      .founder-img {
+          aspect-ratio: 1/1.2;
+          background: var(--glass-bg);
+          border: 1px solid var(--glass-border);
+          border-radius: 40px;
+          overflow: hidden;
+          position: relative;
+          cursor: pointer;
+          -webkit-tap-highlight-color: transparent;
+      }
+
+      .founder-img .photo {
+          width: 100%;
+          height: 100%;
+          background-image: url('https://res.cloudinary.com/dd4dz15hq/image/upload/v1775218219/retouch_2026040300525344_s0lq9d.webp');
+          background-size: cover;
+          background-position: center top;
+          transition: filter 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Slide Down Overlay */
+      .founder-social-overlay {
+          position: absolute;
+          top: -100%;
+          left: 0; width: 100%; height: 100%;
+          background: rgba(255, 255, 255, 0.05);
+          backdrop-filter: blur(15px);
+          -webkit-backdrop-filter: blur(15px);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 20px;
+          transition: top 0.7s cubic-bezier(0.85, 0, 0.15, 1);
+          z-index: 50;
+      }
+
+      .founder-img.active-overlay .founder-social-overlay {
+          top: 0;
+      }
+
+      /* Performance-optimized Shine */
+      .founder-social-overlay::before {
+          content: "";
+          position: absolute;
+          top: 0; left: -150%; width: 50%; height: 100%;
+          background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+          transform: skewX(-25deg);
+          pointer-events: none;
+      }
+
+      .founder-img.active-overlay .founder-social-overlay::before {
+          animation: shine-sweep 1.2s ease-in-out 0.5s forwards;
+      }
+
+      @keyframes shine-sweep {
+          to { left: 150%; }
+      }
+
+      .founder-img.active-overlay .photo {
+          filter: blur(8px) brightness(0.4);
+          transform: scale(1.08);
+      }
+
+      /* ULTRA SMOOTH ICONS */
+      .social-circle {
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          color: white;
+          text-decoration: none;
+          transition:
+            transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+            background 0.3s ease,
+            box-shadow 0.3s ease,
+            opacity 0.4s ease;
+          transform: translateY(-50px) scale(0.5);
+          opacity: 0;
+          will-change: transform, opacity;
+      }
+
+      .founder-img.active-overlay .social-circle {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+      }
+
+      /* Staggered entry for 120Hz feel */
+      .founder-img.active-overlay .social-circle:nth-child(1) { transition-delay: 0.45s; }
+      .founder-img.active-overlay .social-circle:nth-child(2) { transition-delay: 0.55s; }
+      .founder-img.active-overlay .social-circle:nth-child(3) { transition-delay: 0.65s; }
+
+      .social-circle svg { width: 26px; height: 26px; fill: currentColor; transition: transform 0.3s ease; }
+
+      /* Interaction States */
+      .social-circle.fb:hover { background: var(--fb-color); box-shadow: 0 0 30px var(--fb-color); border-color: transparent; }
+      .social-circle.ig:hover { background: var(--ig-gradient); box-shadow: 0 0 30px #dc2743; border-color: transparent; }
+      .social-circle.wa:hover { background: var(--wa-color); box-shadow: 0 0 30px var(--wa-color); border-color: transparent; }
+
+      .social-circle:hover { transform: scale(1.15) !important; }
+      .social-circle:hover svg { transform: scale(1.1); }
+
+      /* The "Click" feedback fix */
+      .social-circle:active {
+          transform: scale(0.9) translateY(2px) !important;
+          transition: transform 0.1s ease-out;
+      }
+
+      .founder-content .founder-title {
+          color: var(--brand-gold);
+          font-size: 13px;
+          text-transform: uppercase;
+          letter-spacing: 4px;
+          margin-bottom: 15px;
+          display: block;
+          font-weight: 600;
+      }
+
+      .founder-content h3 {
+          font-size: clamp(32px, 4vw, 48px);
+          margin-bottom: 25px;
+          line-height: 1.1;
+      }
+
+      .founder-content p {
+          font-size: 17px;
+          color: var(--text-muted);
+          margin-bottom: 35px;
+          line-height: 1.8;
+          font-weight: 300;
+      }
+
+      .founder-stats {
+          display: flex;
+          gap: 15px;
+      }
+
+      .stat-badge {
+          background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+          border: 1px solid var(--glass-border);
+          padding: 20px;
+          border-radius: 24px;
+          flex: 1;
+          transition: var(--transition);
+      }
+
+      .stat-badge:hover { border-color: var(--brand-gold); background: rgba(197, 163, 103, 0.05); }
+
+      .stat-badge .val {
+          display: block;
+          font-weight: 700;
+          color: var(--brand-gold);
+          font-size: 24px;
+          font-family: 'Sora';
+      }
+
+      .stat-badge .lab {
+          font-size: 10px;
+          color: var(--text-muted);
+          text-transform: uppercase;
+          letter-spacing: 1px;
+      }
+
+      /* --- PORTFOLIO --- */
+      .portfolio-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+          gap: 40px;
+      }
+
+      .project-card {
+          position: relative;
+          border-radius: 24px;
+          overflow: hidden;
+          aspect-ratio: 16/10;
+          background: #000;
+      }
+
+      .project-image {
+          width: 100%;
+          height: 100%;
+          background-size: cover;
+          background-position: center;
+          transition: transform 0.6s ease;
+      }
+
+      .project-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          padding: 30px;
+      }
+
+      .project-title { font-size: 22px; margin-bottom: 5px; }
+      .project-category { font-size: 14px; color: var(--brand-gold); margin-bottom: 12px; }
+
+      .project-reviews {
+          margin-bottom: 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+      }
+
+      .review-item {
+          font-size: 11px;
+          color: #e0e0e0;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-weight: 400;
+          letter-spacing: 0.5px;
+      }
+
+      .review-item span {
+          color: var(--brand-gold);
+          font-weight: 700;
+          font-size: 14px;
+      }
+
+      .project-card:hover .project-image { transform: scale(1.1); }
+
+      /* --- TESTIMONIALS --- */
+      .testimonial-card {
+          background: var(--glass-bg);
+          border: 1px solid var(--glass-border);
+          padding: 40px;
+          border-radius: 24px;
+          transition: var(--transition);
+      }
+
+      .testimonial-card:hover { border-color: var(--brand-gold); }
+      .testimonial-quote { font-style: italic; margin-bottom: 25px; color: var(--text-main); font-size: 15px; }
+      .testimonial-meta { display: flex; align-items: center; gap: 15px; }
+
+      .testimonial-meta .client-img {
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          background-size: cover;
+          background-position: center;
+          border: 2px solid var(--brand-gold);
+          box-shadow: inset 0 0 15px var(--brand-gold), 0 0 10px rgba(197, 163, 103, 0.2);
+          flex-shrink: 0;
+      }
+
+      .testimonial-meta h4 { font-size: 14px; color: #fff; }
+      .testimonial-meta span { font-size: 12px; color: var(--brand-gold); }
+
+      /* --- PRICING --- */
+      .pricing-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 30px;
+          max-width: 1100px;
+          margin: 0 auto;
+      }
+
+      .price-card {
+          background: var(--glass-bg);
+          border: 1px solid var(--glass-border);
+          padding: 50px 40px;
+          border-radius: 32px;
+          text-align: center;
+          transition: var(--transition);
+          display: flex; flex-direction: column; justify-content: space-between;
+      }
+
+      .price-card.featured {
+          border: 2px solid var(--brand-gold);
+          background: rgba(197, 163, 103, 0.05);
+          transform: scale(1.05);
+      }
+
+      .price-val { font-size: 42px; font-weight: 700; margin-bottom: 30px; font-family: 'Sora'; }
+      .price-features { list-style: none; margin-bottom: 40px; text-align: left; }
+      .price-features li { margin-bottom: 15px; color: var(--text-muted); font-size: 14px; display: flex; align-items: center; gap: 10px; }
+      .price-features li::before { content: "✓"; color: var(--brand-gold); font-weight: 700; }
+
+      /* --- MODAL --- */
+      .modal-overlay {
+          position: fixed;
+          top: 0; left: 0; width: 100%; height: 100%;
+          background: rgba(0, 0, 0, 0.6);
+          backdrop-filter: blur(8px);
+          z-index: 2000;
+          display: flex; align-items: center; justify-content: center;
+          opacity: 0; visibility: hidden; transition: var(--transition);
+      }
+
+      .modal-pill {
+          background: rgba(255, 255, 255, 0.05);
+          backdrop-filter: blur(25px);
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          padding: 12px 30px 12px 12px;
+          border-radius: 100px;
+          display: flex; align-items: center; gap: 20px;
+          transform: scale(0.8) translateY(40px);
+          transition: var(--transition);
+      }
+
+      .modal-overlay.active { opacity: 1; visibility: visible; }
+      .modal-overlay.active .modal-pill { transform: scale(1) translateY(0); }
+
+      .modal-badge {
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          background-size: cover;
+          background-position: center;
+          border: 2px solid var(--brand-gold);
+          box-shadow: inset 0 0 15px var(--brand-gold);
+          flex-shrink: 0;
+      }
+
+      .modal-info .team-name { font-size: 18px; font-weight: 700; color: #fff; }
+      .modal-info .status { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--brand-gold); }
+
+      /* --- FOOTER & CTA --- */
+      .cta-section {
+          background: linear-gradient(45deg, var(--brand-dark), #4d1222);
+          padding: 100px 8%; text-align: center; border-radius: 40px;
+          margin: 0 8% 100px; border: 1px solid var(--glass-border);
+      }
+
+      footer { padding: 60px 8%; background: #0d0406; border-top: 1px solid var(--glass-border); display: flex; flex-direction: column; align-items: center; gap: 30px; }
+      .social-links { display: flex; gap: 20px; }
+      .social-links a { width: 45px; height: 45px; border-radius: 50%; border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; color: var(--text-main); text-decoration: none; transition: var(--transition); }
+      .social-links a:hover { border-color: var(--brand-gold); color: var(--brand-gold); }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 968px) {
+          .founder-container { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+          .founder-stats { justify-content: center; }
+          .price-card.featured { transform: scale(1); margin: 20px 0; }
+          .hero-title { font-size: 48px; }
+          section { padding: 80px 5%; }
+      }
+
+      .icon { width: 24px; height: 24px; fill: currentColor; }
+      .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+      .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+  </head>
+  <body>
+    <div class="bg-glow"></div>
+
+    <nav>
+      <a href="#" class="logo">VELMORA</a>
+      <div class="menu-btn" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+
+    <div class="nav-overlay" id="navOverlay">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#portfolio" class="nav-link">Projects</a>
+      <a href="#founder" class="nav-link">Founder</a>
+      <a href="#testimonials" class="nav-link">Reviews</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+
+    <section id="hero">
+      <div class="hero-content">
+        <span class="hero-tagline"
+          >Trusted by growing football clubs across Bangladesh</span
+        >
+        <h1 class="hero-title">
+          WE BUILD <span>DIGITAL IDENTITY</span> FOR FOOTBALL TEAMS
+        </h1>
+        <p class="hero-subtitle">
+          Professional football team website designer crafting high-performance
+          hubs for clubs, players, and fans.
+        </p>
+        <a href="#portfolio" class="cta-btn">View Our Work</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-header reveal">
+        <h2>Transforming The Game</h2>
+        <p>
+          Most local football clubs struggle with poor online presence, making
+          it hard to attract fans and sponsors. Velmora solves this by building
+          high-performance, modern websites that showcase your team like a
+          professional club.
+        </p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card reveal">
+          <i
+            style="background-image: url('https://res.cloudinary.com/dd4dz15hq/image/upload/v1775292540/Picsart_26-04-04_01-38-17-353_nnerst.jpg'); background-size: cover; background-position: center; border-radius: 19px;"
+          >
+          </i>
+          <h3 style="color: var(--brand-gold);">Player Profiles</h3>
+          <p>
+            Interactive stats, bio and dynamic gallery for every squad member.
+          </p>
+        </div>
+        <div class="feature-card reveal">
+          <i
+            style="background-image: url('https://res.cloudinary.com/dd4dz15hq/image/upload/v1775292540/Picsart_26-04-04_01-37-19-995_vvfchz.jpg'); background-size: cover; background-position: center; border-radius: 19px;"
+          >
+          </i>
+          <h3 style="color: var(--brand-gold);">Match Lineups</h3>
+          <p>
+            Visual 4-4-2 or custom formation builders with real-time updates.
+          </p>
+        </div>
+        <div class="feature-card reveal">
+          <i
+            style="background-image: url('https://res.cloudinary.com/dd4dz15hq/image/upload/v1775292540/Picsart_26-04-04_01-38-52-789_fz2nm4.jpg'); background-size: cover; background-position: center; border-radius: 19px;"
+          >
+          </i>
+          <h3 style="color: var(--brand-gold);">Team Stats</h3>
+          <p>
+            Comprehensive analytics covering possession, goals, and season
+            forms.
+          </p>
+        </div>
+        <div class="feature-card reveal">
+          <i
+            style="background-image: url('https://res.cloudinary.com/dd4dz15hq/image/upload/v1775292540/Picsart_26-04-04_01-35-15-011_as4ipk.jpg'); background-size: cover; background-position: center; border-radius: 19px;"
+          >
+          </i>
+          <h3 style="color: var(--brand-gold);">Sponsor Showcase</h3>
+          <p>Elegant high-visibility sections for your corporate partners.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="founder">
+      <div class="section-header reveal">
+        <h2 class="aesthetic-title">The mind behind Velmora</h2>
+      </div>
+      <div class="founder-container">
+        <!-- Founder Image with Ultra Smooth Slide Down -->
+        <div class="founder-img reveal" id="founderImage">
+          <div class="photo"></div>
+
+          <div class="founder-social-overlay">
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              class="social-circle fb"
+              title="Facebook"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              class="social-circle ig"
+              title="Instagram"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M16 3H8C5.239 3 3 5.239 3 8v8c0 2.761 2.239 5 5 5h8c2.761 0 5-2.239 5-5V8c0-2.761-2.239-5-5-5zm-4 14a5 5 0 110-10 5 5 0 010 10zm6.5-12a1.5 1.5 0 11-3.001.001A1.5 1.5 0 0118.5 5zM12 9a3 3 0 100 6 3 3 0 000-6z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://whatsapp.com"
+              target="_blank"
+              class="social-circle wa"
+              title="WhatsApp"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12.031 2C6.49 2 2 6.49 2 12.031c0 1.767.462 3.427 1.269 4.871L2 22l5.244-1.378a9.98 9.98 0 004.787 1.22c5.541 0 10.031-4.49 10.031-10.031C22.062 6.49 17.573 2 12.031 2zm6.204 14.475c-.274.773-1.341 1.403-1.854 1.493-.45.079-1.036.142-2.91-.635-2.398-.992-3.953-3.418-4.072-3.578-.12-.16-.975-1.298-.975-2.476 0-1.178.614-1.758.832-1.996.218-.239.477-.299.637-.299s.32.003.458.01c.143.007.337-.054.529.41.196.474.672 1.637.731 1.756.059.12.098.26.019.418-.079.158-.12.257-.238.397-.119.14-.249.313-.356.419-.119.12-.244.249-.105.489.139.239.619 1.021 1.332 1.656.918.818 1.692 1.07 1.932 1.19.239.12.379.1.519-.059.14-.158.599-.698.759-.937.16-.239.319-.199.539-.119.22.08 1.396.659 1.635.779.239.12.399.179.458.279.06.1.06.579-.214 1.353z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="founder-content reveal">
+          <span class="founder-title">FOUNDER & LEAD DESIGNER</span>
+          <h3>AHNAF ATEF</h3>
+          <p>
+            I help Bangladeshi football clubs build a powerful digital presence
+            that attracts fans, showcases players, and elevates their brand.
+            Working with teams across Dhaka and Cumilla, I combine design,
+            performance, and strategy to deliver world-class websites tailored
+            for modern football.
+          </p>
+          <div class="founder-stats">
+            <div class="stat-badge">
+              <span class="val">4+</span>
+              <span class="lab">Projects</span>
+            </div>
+            <div class="stat-badge">
+              <span class="val">3+</span>
+              <span class="lab">Years</span>
+            </div>
+            <div class="stat-badge">
+              <span class="val">2</span>
+              <span class="lab">Cities</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="section-header reveal">
+        <h2>Our Completed Projects</h2>
+        <p>
+          Empowering local football clubs in Bangladesh with world-class digital
+          presence.
+        </p>
+      </div>
+      <div class="portfolio-grid">
+        <!-- Project 1 -->
+        <div class="project-card reveal">
+          <div
+            class="project-image"
+            style="background-image: url('https://res.cloudinary.com/dvlnrzuw9/image/upload/v1775140931/universe-united_geh7s8.webp');"
+          ></div>
+          <div class="project-overlay">
+            <span class="project-category">DHAKA</span>
+            <h3 class="project-title">Universe United</h3>
+            <div class="project-reviews">
+              <div class="review-item">
+                <span>+</span> Increased fan engagement
+              </div>
+              <div class="review-item">
+                <span>+</span> Professional club branding
+              </div>
+              <div class="review-item">
+                <span>+</span> Social media ready assets
+              </div>
+            </div>
+            <button
+              onclick="openPreview('Universe United', 'https://res.cloudinary.com/dvlnrzuw9/image/upload/v1775140931/universe-united_geh7s8.webp', 'https://ahanafatef003-dot.github.io/UniverseUnited4/')"
+              class="cta-btn"
+              style="padding: 8px 20px; font-size: 12px;"
+            >
+              Live Preview
+            </button>
+          </div>
+        </div>
+        <!-- Project 2 -->
+        <div class="project-card reveal">
+          <div
+            class="project-image"
+            style="background-image: url('https://res.cloudinary.com/dvlnrzuw9/image/upload/v1775140931/tartans-united_doefqo.webp');"
+          ></div>
+          <div class="project-overlay">
+            <span class="project-category">DHAKA</span>
+            <h3 class="project-title">Tartans United</h3>
+            <div class="project-reviews">
+              <div class="review-item"><span>+</span> More fan engagement</div>
+              <div class="review-item"><span>+</span> Better club identity</div>
+              <div class="review-item">
+                <span>+</span> Sponsor-friendly design
+              </div>
+            </div>
+            <button
+              onclick="openPreview('Tartans United', 'https://res.cloudinary.com/dvlnrzuw9/image/upload/v1775140931/tartans-united_doefqo.webp', 'https://ahanafatef003-dot.github.io/TARTANSUnited1/')"
+              class="cta-btn"
+              style="padding: 8px 20px; font-size: 12px;"
+            >
+              Live Preview
+            </button>
+          </div>
+        </div>
+        <!-- Project 3 -->
+        <div class="project-card reveal">
+          <div
+            class="project-image"
+            style="background-image: url('https://res.cloudinary.com/dvlnrzuw9/image/upload/v1775140931/fantasy-ninja_n1gbtv.webp');"
+          ></div>
+          <div class="project-overlay">
+            <span class="project-category">DHAKA</span>
+            <h3 class="project-title">Fantasy Ninja</h3>
+            <div class="project-reviews">
+              <div class="review-item">
+                <span>+</span> Modern professional look
+              </div>
+              <div class="review-item">
+                <span>+</span> Better player profiles
+              </div>
+              <div class="review-item">
+                <span>+</span> Smooth mobile experience
+              </div>
+            </div>
+            <button
+              onclick="openPreview('Fantasy Ninja', 'https://res.cloudinary.com/dvlnrzuw9/image/upload/v1775140931/fantasy-ninja_n1gbtv.webp', 'https://ahanafatef003-dot.github.io/FantasyNinja19/')"
+              class="cta-btn"
+              style="padding: 8px 20px; font-size: 12px;"
+            >
+              Live Preview
+            </button>
+          </div>
+        </div>
+        <!-- Project 4 -->
+        <div class="project-card reveal">
+          <div
+            class="project-image"
+            style="background-image: url('https://res.cloudinary.com/dvlnrzuw9/image/upload/v1775140932/obrex-fc_zedfgt.webp');"
+          ></div>
+          <div class="project-overlay">
+            <span class="project-category">CUMILLA</span>
+            <h3 class="project-title">Obrex FC</h3>
+            <div class="project-reviews">
+              <div class="review-item">
+                <span>+</span> Easy matchday content
+              </div>
+              <div class="review-item"><span>+</span> Organized team info</div>
+              <div class="review-item">
+                <span>+</span> Ready for future growth
+              </div>
+            </div>
+            <button
+              onclick="openPreview('Obrex FC', 'https://res.cloudinary.com/dvlnrzuw9/image/upload/v1775140932/obrex-fc_zedfgt.webp', 'https://ahanafatef003-dot.github.io/ObrexFC/')"
+              class="cta-btn"
+              style="padding: 8px 20px; font-size: 12px;"
+            >
+              Live Preview
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="section-header reveal"><h2>What Our Clubs Say</h2></div>
+      <div class="feature-grid">
+        <div class="testimonial-card reveal">
+          <p class="testimonial-quote">
+            "Velmora amader online presence ekdom transform kore dise. Amader
+            fans ra new player profiles ar match updates onek bhalo bhabe enjoy
+            kortese!!"
+          </p>
+          <div class="testimonial-meta">
+            <div
+              class="client-img"
+              style="background-image: url('https://res.cloudinary.com/dvlnrzuw9/image/upload/v1775164348/retouch_2026040302412191_hferul.webp');"
+            ></div>
+            <div>
+              <h4>Head Coach - YASIR</h4>
+              <span>OBREX FC</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <p class="testimonial-quote">
+            "Lineup builder ta amader social media er jonno ekdom game changer.
+            Ahnaf ar tar team theke onek professional kaj paichi!"
+          </p>
+          <div class="testimonial-meta">
+            <div
+              class="client-img"
+              style="background-image: url('https://res.cloudinary.com/dvlnrzuw9/image/upload/v1775164347/retouch_2026040302401832_elv9oy.webp');"
+            ></div>
+            <div>
+              <h4>Team Captain - ROMAN</h4>
+              <span>UNIVERSE UNITED</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <p class="testimonial-quote">
+            "Finally, ekta sports agency pailam jara Bangladesh er local
+            football scene ta properly bujhe. Highly recommended!"
+          </p>
+          <div class="testimonial-meta">
+            <div
+              class="client-img"
+              style="background-image: url('https://res.cloudinary.com/dvlnrzuw9/image/upload/v1775164348/retouch_2026040302405931_sxztv1.webp');"
+            ></div>
+            <div>
+              <h4>Team Manager - RAFSAN</h4>
+              <span>TARTANS UNITED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-header reveal"><h2>Simple Package Pricing</h2></div>
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div>
+            <span class="price-name">Beginner</span>
+            <div class="price-val">2,999<span>tk</span></div>
+            <ul class="price-features">
+              <li>Single Page Site</li>
+              <li>Team home page</li>
+              <li>Basic Player Profile</li>
+              <li>Teams Player Stats</li>
+              <li>Mobile Friendly Site</li>
+            </ul>
+          </div>
+          <a href="#contact" class="cta-btn">Get Started</a>
+        </div>
+        <div class="price-card reveal featured">
+          <div>
+            <span class="price-name" style="color: var(--brand-gold);"
+              >Pro</span
+            >
+            <div class="price-val">4,999<span>tk</span></div>
+            <ul class="price-features">
+              <li>Includes Everything in Beginner</li>
+              <li>Multiple Page Site</li>
+              <li>Advanced Player Profile</li>
+              <li>3D Lineup Builder</li>
+              <li>Team Stats + Ranking System</li>
+              <li>Sponsor Showcase Section</li>
+            </ul>
+          </div>
+          <a href="#contact" class="cta-btn">Most Popular</a>
+        </div>
+        <div class="price-card reveal">
+          <div>
+            <span class="price-name">Elite</span>
+            <div class="price-val">6,999<span>tk</span></div>
+            <ul class="price-features">
+              <li>Includes Everything in Pro</li>
+              <li>Custom Branding - Your Own URL</li>
+              <li>Advanced Analytics - Tracking</li>
+              <li>Match Highlights/Video Section</li>
+              <li>Admin Access - No Coding Needed</li>
+              <li>Advanced Team Gallery Section</li>
+            </ul>
+          </div>
+          <a href="#contact" class="cta-btn">Go Elite</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-section reveal" id="contact">
+      <h2>READY TO BUILD YOUR TEAM WEBSITE?</h2>
+      <a
+        href="mailto:yourmail@email.com"
+        class="cta-btn"
+        style="background: white; color: #000;"
+        >Contact Velmora Agency</a
+      >
+    </div>
+
+    <div class="modal-overlay" id="previewModal" onclick="closePreview()">
+      <div class="modal-pill" onclick="event.stopPropagation()">
+        <div class="modal-badge" id="modalBadge"></div>
+        <div class="modal-info">
+          <span class="status">Live Project</span>
+          <span class="team-name" id="modalTitle">Team Name</span>
+        </div>
+        <a
+          href="#"
+          target="_blank"
+          id="modalLink"
+          class="cta-btn"
+          style="padding: 12px 25px; font-size: 14px; margin-left: 10px;"
+          >View Website</a
+        >
+      </div>
+    </div>
+
+    <footer>
+      <div class="logo">VELMORA</div>
+      <p>&copy; 2025 Velmora Creative Agency.</p>
+      <div class="social-links">
+        <a href="#">FB</a><a href="#">WA</a><a href="#">IG</a>
+      </div>
+    </footer>
+
+    <script>
+      const menuToggle = document.getElementById('menuToggle');
+      const navOverlay = document.getElementById('navOverlay');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      menuToggle.addEventListener('click', () => {
+          menuToggle.classList.toggle('active');
+          navOverlay.classList.toggle('active');
+      });
+
+      navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+              menuToggle.classList.remove('active');
+              navOverlay.classList.remove('active');
+          });
+      });
+
+      // FOUNDER IMAGE INTERACTION
+      const founderImage = document.getElementById('founderImage');
+      founderImage.addEventListener('click', (e) => {
+          if (e.target.closest('.social-circle')) return;
+          founderImage.classList.toggle('active-overlay');
+      });
+      document.addEventListener('click', (e) => {
+          if (!founderImage.contains(e.target)) {
+              founderImage.classList.remove('active-overlay');
+          }
+      });
+
+      function openPreview(name, img, url) {
+          const modal = document.getElementById('previewModal');
+          document.getElementById('modalTitle').innerText = name;
+          document.getElementById('modalBadge').style.backgroundImage = `url('${img}')`;
+          document.getElementById('modalLink').setAttribute("href", url);
+          modal.classList.add('active');
+      }
+
+      function closePreview() {
+          document.getElementById('previewModal').classList.remove('active');
+      }
+
+      function reveal() {
+          var reveals = document.querySelectorAll(".reveal");
+          for (var i = 0; i < reveals.length; i++) {
+              var windowHeight = window.innerHeight;
+              var elementTop = reveals[i].getBoundingClientRect().top;
+              if (elementTop < windowHeight - 150) {
+                  reveals[i].classList.add("active");
+              }
+          }
+      }
+
+      window.addEventListener("scroll", reveal);
+      window.onload = () => { reveal(); };
+
+      document.querySelectorAll('a[href^="#"]:not(#modalLink)').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+              e.preventDefault();
+              const target = document.querySelector(this.getAttribute('href'));
+              if (target) {
+                  target.scrollIntoView({ behavior: 'smooth' });
+              }
+          });
+      });
+    </script>
+  </body>
+</html>
